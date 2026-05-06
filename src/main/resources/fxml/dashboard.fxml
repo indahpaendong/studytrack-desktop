@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.studytrack.controller.DashboardController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- Sidebar -->
+    <left>
+        <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-width: 0 1 0 0;" prefWidth="200">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10"/>
+            </padding>
+
+            <Label text="STUDYTRACK" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label text="Sistem Monitoring Target &amp; Progress Belajar"
+                   style="-fx-font-size: 10px; -fx-text-fill: gray;"/>
+
+            <Separator VBox.vgrow="NEVER"/>
+
+            <Button text="Dashboard" prefWidth="180" style="-fx-background-color: #2c3e50; -fx-text-fill: white;"
+                    onAction="#showDashboard"/>
+            <Button text="Profil Saya" prefWidth="180" style="-fx-background-color: transparent;"
+                    onAction="#showProfile"/>
+
+            <VBox VBox.vgrow="ALWAYS"/>
+
+            <Button text="Keluar" prefWidth="180" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
+                    onAction="#logout"/>
+        </VBox>
+    </left>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label fx:id="welcomeLabel" style="-fx-font-size: 16px; -fx-text-fill: #3498db;"/>
+            </HBox>
+
+            <!-- 3 Panel Utama -->
+            <HBox spacing="20">
+
+                <!-- Panel Kiri: Manajemen Target -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20;"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="Manajemen Target" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <TextField fx:id="subjectField" promptText="Mata Pelajaran"/>
+                    <HBox spacing="10">
+                        <TextField fx:id="durationField" promptText="Durasi (mnt)" prefWidth="100"/>
+                        <DatePicker fx:id="deadlinePicker" promptText="dd/mm/yyyy" prefWidth="150"/>
+                    </HBox>
+                    <Button text="+ Tambah Target" prefWidth="200"
+                            style="-fx-background-color: #2c3e50; -fx-text-fill: white;"
+                            onAction="#addTarget"/>
+
+                    <Separator/>
+
+                    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true">
+                        <VBox fx:id="targetList" spacing="10"/>
+                    </ScrollPane>
+                </VBox>
+
+                <!-- Panel Tengah: Aktivitas & Progress -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20;"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="Aktivitas &amp; Progress Harian" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <TextArea fx:id="notesArea" promptText="Catatan sesi hari ini..." prefHeight="60"/>
+
+                    <HBox spacing="10">
+                        <TextField fx:id="actualDurationField" promptText="Durasi Aktual" prefWidth="120"/>
+                        <Button text="Catat" prefWidth="150"
+                                style="-fx-background-color: #2c3e50; -fx-text-fill: white;"
+                                onAction="#logActivity"/>
+                    </HBox>
+
+                    <Label text="Checklist" style="-fx-font-weight: bold;"/>
+                    <VBox fx:id="checklistContainer" spacing="8"/>
+
+                    <Separator/>
+
+                    <Label text="Progress Target" style="-fx-font-weight: bold;"/>
+                    <ProgressBar fx:id="progressBar" progress="0.0" prefWidth="300"/>
+                    <Label fx:id="progressLabel" text="0%"/>
+                </VBox>
+
+                <!-- Panel Kanan: Statistik -->
+                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20;"
+                      HBox.hgrow="ALWAYS">
+                    <Label text="Statistik &amp; Kalender" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Total Hari Belajar:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="totalDaysLabel" text="0" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                               style="-fx-font-weight: bold;"/>
+
+                        <Label text="Rata-rata/Hari:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="avgDurationLabel" text="0 menit" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                               style="-fx-font-weight: bold;"/>
+
+                        <Label text="Streak Tertinggi:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="streakLabel" text="0 hari" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                               style="-fx-font-weight: bold;"/>
+
+                        <Label text="Pencapaian:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="achievementLabel" text="0%" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                               style="-fx-font-weight: bold;"/>
+                    </GridPane>
+
+                    <Separator/>
+
+                    <Label text="Kalender Aktivitas" style="-fx-font-weight: bold;"/>
+                    <GridPane fx:id="calendarGrid" hgap="5" vgap="5" alignment="CENTER"/>
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

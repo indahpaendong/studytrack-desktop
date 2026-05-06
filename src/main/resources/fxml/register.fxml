@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytrack.controller.RegisterController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+
+    <Label text="Registrasi Akun" textAlignment="CENTER">
+        <font>
+            <Font name="System Bold" size="28.0" />
+        </font>
+    </Label>
+
+    <Label text="Buat akun baru untuk mulai belajar" style="-fx-text-fill: gray;" />
+
+    <GridPane hgap="10.0" vgap="15.0" maxWidth="300.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="100.0" />
+            <ColumnConstraints minWidth="200.0" />
+        </columnConstraints>
+
+        <Label text="Nama Lengkap:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="namaField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="Nama lengkap Anda" />
+
+        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="nama@email.com" />
+
+        <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="2" promptText="Minimal 6 karakter" />
+
+        <Label text="Konfirmasi Password:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <PasswordField fx:id="confirmPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="3" promptText="Ulangi password" />
+
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+    </GridPane>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: red; -fx-font-size: 12px;" text="" visible="false" />
+
+    <VBox alignment="CENTER" spacing="10.0">
+        <Button fx:id="registerButton" onAction="#handleRegister" prefWidth="200.0" text="Daftar" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px;" />
+        <Button fx:id="backButton" onAction="#goToLogin" prefWidth="200.0" text="Kembali ke Login" style="-fx-background-color: #9E9E9E; -fx-text-fill: white;" />
+    </VBox>
+
+</VBox>
