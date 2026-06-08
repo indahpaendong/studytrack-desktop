@@ -2,52 +2,158 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytrack.controller.LoginController">
-    <padding>
-        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
-    </padding>
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.studytrack.controller.LoginController"
+           prefHeight="620.0"
+           prefWidth="480.0"
+           style="-fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
 
-    <Label text="StudyTrack" textAlignment="CENTER">
-        <font>
-            <Font name="System Bold" size="32.0" />
-        </font>
-    </Label>
+    <!-- Decorative Circles -->
+    <Circle fill="#ffffff" opacity="0.08" radius="180.0" StackPane.alignment="TOP_LEFT">
+        <StackPane.margin>
+            <Insets left="-80.0" top="-80.0"/>
+        </StackPane.margin>
+    </Circle>
+    <Circle fill="#ffffff" opacity="0.06" radius="120.0" StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin>
+            <Insets bottom="-60.0" right="-60.0"/>
+        </StackPane.margin>
+    </Circle>
 
-    <Label text="Login untuk melanjutkan" style="-fx-text-fill: gray;" />
+    <!-- Main Card -->
+    <VBox alignment="CENTER"
+          maxWidth="400.0"
+          minWidth="400.0"
+          style="-fx-background-color: white; -fx-background-radius: 24;">
 
-    <GridPane hgap="10.0" vgap="15.0" maxWidth="300.0">
-        <columnConstraints>
-            <ColumnConstraints minWidth="100.0" />
-            <ColumnConstraints minWidth="200.0" />
-        </columnConstraints>
+        <effect>
+            <DropShadow blurType="GAUSSIAN" color="#00000040" offsetX="0" offsetY="8" radius="25" spread="0.15"/>
+        </effect>
 
-        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="nama@email.com" />
+        <padding>
+            <Insets bottom="40.0" left="40.0" right="40.0" top="40.0"/>
+        </padding>
 
-        <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="••••••••" />
+        <!-- Logo -->
+        <StackPane prefHeight="70.0" prefWidth="70.0">
+            <Circle radius="35.0" fill="linear-gradient(to bottom right, #667eea, #764ba2)"/>
+            <Text fill="WHITE" style="-fx-font-size: 28px;" text="📚"/>
+        </StackPane>
 
-        <rowConstraints>
-            <RowConstraints />
-            <RowConstraints />
-        </rowConstraints>
-    </GridPane>
+        <!-- Title -->
+        <Label text="StudyTrack" textAlignment="CENTER">
+            <font>
+                <Font name="System Bold" size="30.0"/>
+            </font>
+            <textFill>
+                <Color red="0.13" green="0.09" blue="0.33"/>
+            </textFill>
+        </Label>
 
-    <Label fx:id="errorLabel" style="-fx-text-fill: red; -fx-font-size: 12px;" text="" visible="false" />
+        <!-- Subtitle -->
+        <TextFlow style="-fx-text-alignment: center;" VBox.vgrow="NEVER">
+            <Text fill="#6b7280" style="-fx-font-size: 13px;" text="Selamat datang kembali! "/>
+            <Text fill="#6b7280" style="-fx-font-size: 13px;" text="Silakan login untuk melanjutkan."/>
+        </TextFlow>
 
-    <VBox alignment="CENTER" spacing="10.0">
-        <Button fx:id="loginButton" onAction="#handleLogin" prefWidth="200.0" text="Login" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px;" />
-        <Button fx:id="registerButton" onAction="#goToRegister" prefWidth="200.0" text="Registrasi Akun Baru" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+        <!-- Spacer -->
+        <VBox prefHeight="25.0"/>
+
+        <!-- Form -->
+        <VBox spacing="16.0">
+
+            <!-- Email -->
+            <VBox spacing="6.0">
+                <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #374151;" text="Email"/>
+                <HBox alignment="CENTER_LEFT" spacing="10.0"
+                      style="-fx-background-color: #f3f4f6; -fx-background-radius: 10; -fx-border-color: #e5e7eb; -fx-border-radius: 10; -fx-padding: 12 14 12 14;">
+                    <Text fill="#9ca3af" style="-fx-font-size: 16px;" text="✉"/>
+                    <TextField fx:id="emailField"
+                               promptText="nama@email.com"
+                               style="-fx-background-color: transparent; -fx-text-fill: #1f2937; -fx-prompt-text-fill: #9ca3af; -fx-font-size: 13px; -fx-padding: 0;"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Password -->
+            <VBox spacing="6.0">
+                <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #374151;" text="Password"/>
+                <HBox alignment="CENTER_LEFT" spacing="10.0"
+                      style="-fx-background-color: #f3f4f6; -fx-background-radius: 10; -fx-border-color: #e5e7eb; -fx-border-radius: 10; -fx-padding: 12 14 12 14;">
+                    <Text fill="#9ca3af" style="-fx-font-size: 16px;" text="🔒"/>
+                    <PasswordField fx:id="passwordField"
+                                   promptText="Masukkan password"
+                                   style="-fx-background-color: transparent; -fx-text-fill: #1f2937; -fx-prompt-text-fill: #9ca3af; -fx-font-size: 13px; -fx-padding: 0;"
+                                   HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Error -->
+            <Label fx:id="errorLabel"
+                   managed="false"
+                   style="-fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-padding: 8 12 8 12; -fx-background-color: #fee2e2; -fx-background-radius: 6;"
+                   text=""
+                   visible="false"
+                   wrapText="true"/>
+
+            <!-- Login Button -->
+            <Button fx:id="loginButton"
+                    onAction="#handleLogin"
+                    prefHeight="46.0"
+                    style="-fx-background-radius: 10; -fx-cursor: hand; -fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-text-fill: white;"
+                    text="Masuk">
+                <font>
+                    <Font name="System Bold" size="14.0"/>
+                </font>
+                <effect>
+                    <DropShadow blurType="GAUSSIAN" color="#764ba250" offsetX="0" offsetY="3" radius="6" spread="0.2"/>
+                </effect>
+            </Button>
+
+            <!-- Divider -->
+            <HBox alignment="CENTER" spacing="12.0">
+                <HBox style="-fx-background-color: #e5e7eb;" prefHeight="1.0" HBox.hgrow="ALWAYS"/>
+                <Text fill="#9ca3af" style="-fx-font-size: 11px;" text="atau"/>
+                <HBox style="-fx-background-color: #e5e7eb;" prefHeight="1.0" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <!-- Register Button -->
+            <Button fx:id="registerButton"
+                    onAction="#goToRegister"
+                    prefHeight="46.0"
+                    style="-fx-background-color: white; -fx-border-color: #764ba2; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-cursor: hand; -fx-text-fill: #764ba2;"
+                    text="Buat Akun Baru">
+                <font>
+                    <Font name="System Bold" size="13.0"/>
+                </font>
+            </Button>
+
+            <!-- Footer -->
+            <HBox alignment="CENTER" spacing="4.0" style="-fx-padding: 5 0 0 0;">
+                <Text fill="#6b7280" style="-fx-font-size: 12px;" text="Belum punya akun?"/>
+                <Hyperlink fx:id="registerLink"
+                           onAction="#goToRegister"
+                           style="-fx-text-fill: #764ba2; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 0 0 0 2;"
+                           text="Daftar sekarang"/>
+            </HBox>
+
+        </VBox>
+
     </VBox>
 
-</VBox>
+</StackPane>

@@ -1,7 +1,7 @@
 package com.studytrack.controller;
-
-import com.studytrack.dao.UserDAO;
 import com.studytrack.model.User;
+import com.studytrack.dao.UserDAO;
+import com.studytrack.dao.UserDAO;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -64,7 +64,7 @@ public class RegisterController {
 
         // Proses registrasi
         UserDAO userDAO = new UserDAO();
-        User newUser = new User(nama, email, password);
+        User newUser = new User(email, password, nama);
 
         boolean success = userDAO.register(newUser);
 

@@ -1,54 +1,50 @@
 package com.studytrack.model;
 
-import java.time.LocalDateTime;
-
 public class User {
     private int id;
-    private String name;
     private String email;
-    private String passwordHash;
-    private String role;
-    private boolean isActive;
-    private LocalDateTime createdAt;
+    private String password;
+    private String nama;
 
-    // Constructor kosong
+    // Constructor
     public User() {}
 
-    // Constructor untuk login/registrasi
-    public User(String name, String email, String passwordHash) {
-        this.name = name;
+    public User(String email, String password, String nama) {
         this.email = email;
-        this.passwordHash = passwordHash;
-    }
-
-    // Constructor lengkap
-    public User(int id, String name, String email, String role, boolean isActive) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.role = role;
-        this.isActive = isActive;
+        this.password = password;
+        this.nama = nama;
     }
 
     // Getters dan Setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public int getId() {
+        return id;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getEmail() {
+        return email;
+    }
 
-    public String getPasswordHash() { return passwordHash; }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public void setEmail(String email) {
+        this.email = email;
+    }
 
-    public String getRole() { return role; }
-    public void setRole(String role) { this.role = role; }
+    public String getPassword() {
+        return password;
+    }
 
-    public boolean isActive() { return isActive; }
-    public void setActive(boolean active) { isActive = active; }
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public String getNama() {
+        return nama;
+    }
+
+    public void setNama(String nama) {
+        this.nama = nama;
+    }
 }

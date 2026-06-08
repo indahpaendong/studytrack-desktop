@@ -1,9 +1,8 @@
 package com.studytrack.controller;
-
+import com.studytrack.model.User;
 import com.studytrack.dao.ActivityDAO;
 import com.studytrack.dao.TargetDAO;
 import com.studytrack.model.Target;
-import com.studytrack.model.User;
 import com.studytrack.util.SessionManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -51,7 +50,7 @@ public class DashboardController {
         currentDate = LocalDate.now();
 
         if (currentUser != null) {
-            welcomeLabel.setText("Selamat datang, " + currentUser.getName() + "!");
+            welcomeLabel.setText("Selamat datang, " + currentUser.getNama() + "!");
             loadDashboard();
         }
     }

@@ -1,25 +1,46 @@
 package com.studytrack.dao;
 
 import com.studytrack.model.User;
-import org.mindrot.jbcrypt.BCrypt;
 import java.sql.*;
 
 public class UserDAO {
 
-    // UC-01: Registrasi Akun
-    public boolean register(User user) {
-        String sql = "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'user')";
-        try (Connection conn = DatabaseUtil.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+    public User findByEmail(String email) {
+        String sql = "SELECT * FROM users WHERE email = ?";
 
-            ps.setString(1, user.getName());
-            ps.setString(2, user.getEmail());
-            // Hash password agar aman
-            String hashedPassword = BCrypt.hashpw(user.getPasswordHash(), BCrypt.gensalt());
-            ps.setString(3, hashedPassword);
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            int rows = ps.executeUpdate();
-            return rows > 0;
+            pstmt.setString(1, email);
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                User user = new User();
+                user.setId(rs.getInt("id"));
+                user.setEmail(rs.getString("email"));
+                user.setPassword(rs.getString("password"));
+                user.setNama(rs.getString("nama"));
+                return user;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    public boolean save(User user) {
+        String sql = "INSERT INTO users (email, password, nama) VALUES (?, ?, ?)";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, user.getEmail());
+            pstmt.setString(2, user.getPassword());
+            pstmt.setString(3, user.getNama());
+
+            int affectedRows = pstmt.executeUpdate();
+            return affectedRows > 0;
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -27,31 +48,8 @@ public class UserDAO {
         }
     }
 
-    // UC-02: Login
-    public User login(String email, String password) {
-        String sql = "SELECT * FROM users WHERE email = ? AND is_active = 1";
-        try (Connection conn = DatabaseUtil.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setString(1, email);
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                String storedHash = rs.getString("password_hash");
-                // Cek kecocokan password
-                if (BCrypt.checkpw(password, storedHash)) {
-                    return new User(
-                            rs.getInt("id"),
-                            rs.getString("name"),
-                            rs.getString("email"),
-                            rs.getString("role"),
-                            true // isActive
-                    );
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return null; // Login gagal
+    // Tambahkan method ini!
+    public boolean register(User user) {
+        return save(user);
     }
 }
