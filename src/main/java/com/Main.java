@@ -6,29 +6,20 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-
 public class Main extends Application {
 
     @Override
-    public void start(Stage primaryStage) {
-        try {
-            // Load halaman login
-            Parent root = FXMLLoader.load(getClass().getResource("/fxml/login.fxml"));
+    public void start(Stage primaryStage) throws Exception {
+        // ✅ INI YANG BARU - GANTI YANG LAMA
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/welcome.fxml"));
+        Parent root = loader.load();
 
-            Scene scene = new Scene(root, 600, 400);
-            primaryStage.setTitle("StudyTrack - Login");
-            primaryStage.setScene(scene);
-            primaryStage.show();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.err.println("Error: Tidak dapat memuat file FXML");
-            System.err.println("Pastikan file login.fxml ada di folder resources/fxml/");
-        }
+        primaryStage.setTitle("StudyTrack - Selamat Datang");
+        primaryStage.setScene(new Scene(root));
+        primaryStage.show();
     }
 
     public static void main(String[] args) {
-        launch(args);
+        launch(args);  // ← INI TETAP ADA, JANGAN DIHAPUS!
     }
 }
