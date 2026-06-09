@@ -29,11 +29,12 @@
         <VBox spacing="10" style="-fx-padding: 20;">
             <TableView fx:id="usersTable" prefHeight="420" prefWidth="820">
                 <columns>
-                    <TableColumn fx:id="idColumn" text="ID" prefWidth="60" />
-                    <TableColumn fx:id="nameColumn" text="Nama" prefWidth="220" />
-                    <TableColumn fx:id="emailColumn" text="Email" prefWidth="260" />
-                    <TableColumn fx:id="roleColumn" text="Role" prefWidth="120" />
-                    <TableColumn fx:id="activeColumn" text="Aktif" prefWidth="80" />
+                    <TableColumn fx:id="idCol" text="ID" prefWidth="60" />
+                    <TableColumn fx:id="nameCol" text="Nama" prefWidth="220" />
+                    <TableColumn fx:id="emailCol" text="Email" prefWidth="260" />
+                    <TableColumn fx:id="roleCol" text="Role" prefWidth="120" />
+                    <TableColumn fx:id="statusCol" text="Aktif" prefWidth="80" />
+                    <TableColumn fx:id="actionsCol" text="Aksi" prefWidth="180" />
                 </columns>
             </TableView>
             <HBox spacing="10">
@@ -43,7 +44,7 @@
                 <Button text="Kembali" onAction="#goBack" />
                 <Button text="Logout" onAction="#logout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
             </HBox>
-            <Label fx:id="messageLabel" />
+            <Label fx:id="infoLabel" />
         </VBox>
     </center>
 </BorderPane>

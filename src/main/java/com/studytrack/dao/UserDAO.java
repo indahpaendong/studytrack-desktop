@@ -8,7 +8,7 @@ public class UserDAO {
 
     // UC-01: Registrasi Akun
     public boolean register(User user) {
-        String sql = "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'user')";
+        String sql = "INSERT INTO users (`name`, `email`, `password_hash`, `role`) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -17,14 +17,31 @@ public class UserDAO {
             // Hash password agar aman
             String hashedPassword = BCrypt.hashpw(user.getPasswordHash(), BCrypt.gensalt());
             ps.setString(3, hashedPassword);
+            ps.setString(4, "user");
 
-            int rows = ps.executeUpdate();
+                // Debug logging to help diagnose SQL issues
+                System.out.println("[DEBUG] Register - SQL: " + sql);
+                System.out.println("[DEBUG] Register - params: name=" + user.getName() + ", email=" + user.getEmail());
+
+                // Build expanded SQL string (escaped) for diagnostic purposes
+                String debugExpanded = String.format("INSERT INTO users (`name`, `email`, `password_hash`, `role`) VALUES ('%s', '%s', '%s', '%s')",
+                    escapeSql(user.getName()), escapeSql(user.getEmail()), escapeSql(hashedPassword), "user");
+                System.out.println("[DEBUG] Register - expanded SQL: " + debugExpanded);
+
+                int rows = ps.executeUpdate();
             return rows > 0;
 
         } catch (SQLException e) {
+            System.err.println("[ERROR] Registration failed. SQL: " + sql);
             e.printStackTrace();
             return false;
         }
+    }
+
+    // Very small helper to escape single quotes for diagnostic SQL building only
+    private String escapeSql(String s) {
+        if (s == null) return "";
+        return s.replace("'", "''");
     }
 
     // UC-02: Login

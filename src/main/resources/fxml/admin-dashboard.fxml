@@ -23,7 +23,7 @@
             <Button text="Manajemen Akun" onAction="#openUserManagement" prefWidth="180" />
             <Button text="Pantau Aktivitas" onAction="#openActivityMonitor" prefWidth="180" />
             <Button text="Kelola Kategori" onAction="#openCategoryManagement" prefWidth="180" />
-            <Button text="Backup & Restore" onAction="#openBackupRestore" prefWidth="180" />
+            <Button text="Backup &amp; Restore" onAction="#openBackupRestore" prefWidth="180" />
             <Button text="Logout" onAction="#logout" prefWidth="180" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" />
         </VBox>
     </left>
