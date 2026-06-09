@@ -165,4 +165,34 @@ public class ActivityDAO {
 
         return 0;
     }
+
+    public java.util.List<com.studytrack.model.ActivityRecord> getAllActivityRecords() {
+        java.util.List<com.studytrack.model.ActivityRecord> records = new java.util.ArrayList<>();
+        String sql = "SELECT da.id, u.name as user_name, t.subject as target_subject, da.activity_date, da.actual_duration, da.is_completed, da.notes " +
+                "FROM daily_activities da " +
+                "JOIN users u ON da.user_id = u.id " +
+                "JOIN targets t ON da.target_id = t.id " +
+                "ORDER BY da.activity_date DESC";
+
+        try (Connection conn = DatabaseUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                com.studytrack.model.ActivityRecord record = new com.studytrack.model.ActivityRecord(
+                        rs.getInt("id"),
+                        rs.getString("user_name"),
+                        rs.getString("target_subject"),
+                        rs.getDate("activity_date").toLocalDate(),
+                        rs.getInt("actual_duration"),
+                        rs.getBoolean("is_completed"),
+                        rs.getString("notes")
+                );
+                records.add(record);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return records;
+    }
 }

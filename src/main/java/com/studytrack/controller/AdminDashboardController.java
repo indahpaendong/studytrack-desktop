@@ -42,22 +42,36 @@ public class AdminDashboardController {
 
     @FXML
     private void openUserManagement() {
-        showInfo("Fitur Manajemen Pengguna akan segera ditambahkan.");
+        loadAdminPage("/fxml/admin-users.fxml", "StudyTrack - Manajemen Akun");
     }
 
     @FXML
     private void openActivityMonitor() {
-        showInfo("Fitur Pantau Aktivitas akan segera ditambahkan.");
+        loadAdminPage("/fxml/admin-activities.fxml", "StudyTrack - Pantau Aktivitas");
     }
 
     @FXML
     private void openCategoryManagement() {
-        showInfo("Fitur Kelola Kategori akan segera ditambahkan.");
+        loadAdminPage("/fxml/admin-categories.fxml", "StudyTrack - Kelola Kategori");
     }
 
     @FXML
     private void openBackupRestore() {
-        showInfo("Fitur Backup & Restore akan segera ditambahkan.");
+        loadAdminPage("/fxml/admin-backup.fxml", "StudyTrack - Backup & Restore");
+    }
+
+    private void loadAdminPage(String resource, String title) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource(resource));
+            Stage stage = (Stage) welcomeLabel.getScene().getWindow();
+            Scene scene = new Scene(root, 900, 600);
+            stage.setTitle(title);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showInfo("Gagal membuka halaman admin: " + title);
+        }
     }
 
     private void showInfo(String message) {

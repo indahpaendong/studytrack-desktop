@@ -43,14 +43,12 @@ public class DashboardController {
     private ActivityDAO activityDAO;
     private User currentUser;
     private Target editingTarget;
-    private LocalDate currentDate;
 
     @FXML
     public void initialize() {
         targetDAO = new TargetDAO();
         activityDAO = new ActivityDAO();
         currentUser = SessionManager.getCurrentUser();
-        currentDate = LocalDate.now();
 
         if (currentUser != null) {
             welcomeLabel.setText("Selamat datang, " + currentUser.getName() + "!");

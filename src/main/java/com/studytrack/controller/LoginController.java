@@ -1,6 +1,5 @@
 package com.studytrack.controller;
 
-import com.studytrack.Main;
 import com.studytrack.dao.UserDAO;
 import com.studytrack.model.User;
 import com.studytrack.util.SessionManager;
