@@ -45,10 +45,17 @@ public class LoginController {
             SessionManager.login(user);
 
             try {
-                Parent root = FXMLLoader.load(getClass().getResource("/fxml/dashboard.fxml"));
+                String nextPage = "/fxml/dashboard.fxml";
+                String title = "StudyTrack - Dashboard";
+                if (user.getRole() != null && user.getRole().equalsIgnoreCase("admin")) {
+                    nextPage = "/fxml/admin-dashboard.fxml";
+                    title = "StudyTrack - Admin Dashboard";
+                }
+
+                Parent root = FXMLLoader.load(getClass().getResource(nextPage));
                 Stage stage = (Stage) emailField.getScene().getWindow();
-                Scene scene = new Scene(root);
-                stage.setTitle("StudyTrack - Dashboard");
+                Scene scene = new Scene(root, 900, 600);
+                stage.setTitle(title);
                 stage.setScene(scene);
                 stage.show();
             } catch (IOException e) {

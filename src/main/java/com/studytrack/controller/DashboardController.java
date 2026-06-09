@@ -37,10 +37,12 @@ public class DashboardController {
     @FXML private Label streakLabel;
     @FXML private Label achievementLabel;
     @FXML private GridPane calendarGrid;
+    @FXML private Button addTargetButton;
 
     private TargetDAO targetDAO;
     private ActivityDAO activityDAO;
     private User currentUser;
+    private Target editingTarget;
     private LocalDate currentDate;
 
     @FXML
@@ -77,14 +79,26 @@ public class DashboardController {
 
         try {
             int duration = Integer.parseInt(durationText);
-            Target target = new Target(currentUser.getId(), subject, duration, deadline, "");
-
-            if (targetDAO.createTarget(target)) {
-                showAlert("Success", "Target berhasil ditambahkan!");
-                clearTargetForm();
-                loadTargets();
+            if (editingTarget != null) {
+                editingTarget.setSubject(subject);
+                editingTarget.setDailyDuration(duration);
+                editingTarget.setDeadline(deadline);
+                if (targetDAO.updateTarget(editingTarget)) {
+                    showAlert("Success", "Target berhasil diperbarui!");
+                    clearTargetForm();
+                    loadTargets();
+                } else {
+                    showAlert("Error", "Gagal memperbarui target!");
+                }
             } else {
-                showAlert("Error", "Gagal menambahkan target!");
+                Target target = new Target(currentUser.getId(), subject, duration, deadline, "");
+                if (targetDAO.createTarget(target)) {
+                    showAlert("Success", "Target berhasil ditambahkan!");
+                    clearTargetForm();
+                    loadTargets();
+                } else {
+                    showAlert("Error", "Gagal menambahkan target!");
+                }
             }
         } catch (NumberFormatException e) {
             showAlert("Error", "Durasi harus berupa angka!");
@@ -117,7 +131,11 @@ public class DashboardController {
         editButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: white;");
         editButton.setOnAction(e -> editTarget(target));
 
-        HBox buttonBox = new HBox(10, editButton);
+        Button deleteButton = new Button("Hapus");
+        deleteButton.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
+        deleteButton.setOnAction(e -> deleteTarget(target.getId()));
+
+        HBox buttonBox = new HBox(10, editButton, deleteButton);
 
         box.getChildren().addAll(subjectLabel, detailLabel, buttonBox);
         return box;
@@ -251,16 +269,38 @@ public class DashboardController {
     }
 
     private void editTarget(Target target) {
+        editingTarget = target;
         subjectField.setText(target.getSubject());
         durationField.setText(String.valueOf(target.getDailyDuration()));
         deadlinePicker.setValue(target.getDeadline());
-        // Implementasi update bisa ditambahkan
+        addTargetButton.setText("Perbarui Target");
+    }
+
+    private void deleteTarget(int targetId) {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setTitle("Konfirmasi Hapus");
+        confirm.setHeaderText(null);
+        confirm.setContentText("Yakin ingin menghapus target ini?");
+
+        if (confirm.showAndWait().filter(response -> response == ButtonType.OK).isPresent()) {
+            if (targetDAO.deleteTarget(targetId)) {
+                showAlert("Success", "Target berhasil dihapus!");
+                if (editingTarget != null && editingTarget.getId() == targetId) {
+                    clearTargetForm();
+                }
+                loadTargets();
+            } else {
+                showAlert("Error", "Gagal menghapus target!");
+            }
+        }
     }
 
     private void clearTargetForm() {
+        editingTarget = null;
         subjectField.clear();
         durationField.clear();
         deadlinePicker.setValue(null);
+        addTargetButton.setText("+ Tambah Target");
     }
 
     @FXML

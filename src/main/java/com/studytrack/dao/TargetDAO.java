@@ -34,6 +34,28 @@ public class TargetDAO {
         }
     }
 
+    public boolean updateTarget(Target target) {
+        if (target.getDeadline().isBefore(LocalDate.now())) {
+            return false;
+        }
+
+        String sql = "UPDATE targets SET subject = ?, daily_duration = ?, deadline = ?, description = ? WHERE id = ?";
+        try (Connection conn = DatabaseUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, target.getSubject());
+            ps.setInt(2, target.getDailyDuration());
+            ps.setDate(3, Date.valueOf(target.getDeadline()));
+            ps.setString(4, target.getDescription());
+            ps.setInt(5, target.getId());
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     // Mengambil semua target milik user tertentu (Untuk Dashboard)
     public List<Target> getTargetsByUserId(int userId) {
         List<Target> targets = new ArrayList<>();
