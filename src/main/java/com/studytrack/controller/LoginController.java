@@ -36,15 +36,28 @@ public class LoginController {
         if (user != null) {
             SessionManager.login(user);
             try {
-                // Pindah ke Dashboard
-                Parent root = FXMLLoader.load(getClass().getResource("/fxml/dashboard.fxml"));
+                // Load FXML berdasarkan role
+                String fxmlPath;
+                if ("admin".equals(user.getRole())) {
+                    fxmlPath = "/fxml/admin-dashboard.fxml";
+                } else {
+                    fxmlPath = "/fxml/dashboard.fxml";
+                }
+
+                FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+                Parent root = loader.load();
+
+                // ✅ HAPUS bagian yang error - kita skip setUser untuk sementara
+
                 Stage stage = (Stage) emailField.getScene().getWindow();
                 Scene scene = new Scene(root);
                 stage.setTitle("StudyTrack - Dashboard");
                 stage.setScene(scene);
                 stage.show();
+
             } catch (IOException e) {
                 e.printStackTrace();
+                showError("Error", "Gagal memuat dashboard: " + e.getMessage());
             }
         } else {
             showError("Login Gagal", "Email atau password salah!");

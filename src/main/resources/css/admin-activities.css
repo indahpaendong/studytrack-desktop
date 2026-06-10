@@ -1,0 +1,246 @@
+/* ============================================
+   PANTAU AKTIVITAS - STYLES
+   ============================================ */
+
+/* Root Container */
+.root {
+    -fx-background-color: #f8f9fa;
+}
+
+/* Header Section */
+.title-label {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 0 0 20 0;
+}
+
+/* Search & Filter Section */
+.search-field {
+    -fx-pref-width: 250px;
+    -fx-pref-height: 35px;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #ddd;
+    -fx-background-color: white;
+    -fx-padding: 5 10;
+    -fx-font-size: 13px;
+}
+
+.search-field:focused {
+    -fx-border-color: #3498db;
+    -fx-background-color: #f8f9fa;
+}
+
+.date-picker {
+    -fx-pref-width: 150px;
+    -fx-pref-height: 35px;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #ddd;
+    -fx-background-color: white;
+}
+
+.date-picker:focused {
+    -fx-border-color: #3498db;
+}
+
+.filter-label {
+    -fx-text-fill: #555;
+    -fx-font-size: 13px;
+    -fx-padding: 0 10 0 0;
+}
+
+/* Buttons */
+.button {
+    -fx-pref-height: 35px;
+    -fx-padding: 0 20;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+/* Filter Button */
+.filter-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+.filter-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+/* Refresh Button */
+.refresh-button {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: white;
+}
+
+.refresh-button:hover {
+    -fx-background-color: #7f8c8d;
+}
+
+/* Kembali Button */
+.kembali-button {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: white;
+    -fx-pref-width: 100px;
+}
+
+.kembali-button:hover {
+    -fx-background-color: #7f8c8d;
+}
+
+/* Logout Button */
+.logout-button {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-pref-width: 100px;
+}
+
+.logout-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* Table View */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #34495e;
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45px;
+}
+
+.table-view .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.table-view .table-row-cell {
+    -fx-cell-size: 40px;
+    -fx-background-color: white;
+    -fx-border-color: #ecf0f1;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f8f9fa;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #e3f2fd;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #bbdefb;
+}
+
+.table-view .table-cell {
+    -fx-alignment: center-left;
+    -fx-padding: 0 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Center align specific columns */
+.table-view .id-column .table-cell {
+    -fx-alignment: center;
+}
+
+.table-view .durasi-column .table-cell {
+    -fx-alignment: center;
+}
+
+.table-view .selesai-column .table-cell {
+    -fx-alignment: center;
+}
+
+/* Status badge styling */
+.status-badge {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+    -fx-padding: 3 10;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.status-badge.pending {
+    -fx-background-color: #f39c12;
+}
+
+/* Empty Table */
+.table-view .empty-table {
+    -fx-background-color: white;
+}
+
+.table-view .empty-table .label {
+    -fx-text-fill: #95a5a6;
+    -fx-font-size: 14px;
+}
+
+/* Bottom Button Area */
+.bottom-button-area {
+    -fx-padding: 20 0 0 0;
+    -fx-spacing: 10;
+}
+
+/* Scroll Bar Styling */
+.table-view .scroll-bar:vertical {
+    -fx-pref-width: 12px;
+}
+
+.table-view .scroll-bar:horizontal {
+    -fx-pref-height: 12px;
+}
+
+.table-view .scroll-bar .thumb {
+    -fx-background-color: #bdc3c7;
+    -fx-background-radius: 6px;
+}
+
+.table-view .scroll-bar .thumb:hover {
+    -fx-background-color: #95a5a6;
+}
+
+.table-view .scroll-bar .increment-button,
+.table-view .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+    .search-field {
+        -fx-pref-width: 150px;
+    }
+
+    .date-picker {
+        -fx-pref-width: 120px;
+    }
+}
+
+/* Animation Effects */
+.button {
+    -fx-transition: all 0.3s ease;
+}
+
+.table-view .table-row-cell {
+    -fx-transition: background-color 0.2s ease;
+}
