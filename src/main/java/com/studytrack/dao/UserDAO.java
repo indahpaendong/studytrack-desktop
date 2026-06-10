@@ -45,6 +45,7 @@ public class UserDAO {
     }
 
     // UC-02: Login
+    // UC-02: Login
     public User login(String email, String password) {
         String sql = "SELECT * FROM users WHERE email = ? AND is_active = 1";
         try (Connection conn = DatabaseUtil.getConnection();
@@ -55,6 +56,15 @@ public class UserDAO {
 
             if (rs.next()) {
                 String storedHash = rs.getString("password_hash");
+
+                // ✅ PERBAIKAN: Konversi prefix hash agar kompatibel dengan jBCrypt Java
+                if (storedHash != null && storedHash.startsWith("$2y$")) {
+                    storedHash = "$2a$" + storedHash.substring(4);
+                } else if (storedHash != null && storedHash.startsWith("$2b$")) {
+                    storedHash = "$2a$" + storedHash.substring(4);
+                }
+                // ✅ AKHIR PERBAIKAN
+
                 // Cek kecocokan password
                 if (BCrypt.checkpw(password, storedHash)) {
                     return new User(

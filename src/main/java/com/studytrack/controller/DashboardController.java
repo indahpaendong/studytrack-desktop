@@ -114,28 +114,34 @@ public class DashboardController {
     }
 
     private VBox createTargetItem(Target target) {
-        VBox box = new VBox(5);
-        box.setStyle("-fx-padding: 10; -fx-border-color: #ddd; -fx-border-radius: 5;");
+        // VBox utama dengan class CSS
+        VBox box = new VBox(10);
+        box.getStyleClass().add("target-item");
 
+        // Label Nama Subject
         Label subjectLabel = new Label(target.getSubject());
-        subjectLabel.setStyle("-fx-font-weight: bold;");
+        subjectLabel.getStyleClass().add("target-name");
 
+        // Label Detail (Durasi & Deadline)
         Label detailLabel = new Label(
                 target.getDailyDuration() + " mnt/hari | " + target.getDeadline()
         );
-        detailLabel.setStyle("-fx-text-fill: gray; -fx-font-size: 12px;");
+        detailLabel.getStyleClass().add("target-duration");
 
+        // Tombol Edit
         Button editButton = new Button("Edit");
-        editButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: white;");
+        editButton.getStyleClass().add("button-edit");
         editButton.setOnAction(e -> editTarget(target));
 
+        // Tombol Hapus
         Button deleteButton = new Button("Hapus");
-        deleteButton.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
+        deleteButton.getStyleClass().add("button-delete");
         deleteButton.setOnAction(e -> deleteTarget(target.getId()));
 
+        // Container Tombol
         HBox buttonBox = new HBox(10, editButton, deleteButton);
-
         box.getChildren().addAll(subjectLabel, detailLabel, buttonBox);
+
         return box;
     }
 
@@ -208,16 +214,26 @@ public class DashboardController {
         Map<String, Object> stats = activityDAO.getLearningStats(currentUser.getId());
         int streak = activityDAO.getCurrentStreak(currentUser.getId());
 
+        // Set Total Hari
         totalDaysLabel.setText(String.valueOf(stats.getOrDefault("totalDays", 0)));
 
-        double avg = (Double) stats.getOrDefault("avgDuration", 0.0);
+        // Set Rata-rata Durasi
+        Double avgObj = (Double) stats.getOrDefault("avgDuration", 0.0);
+        double avg = (avgObj != null) ? avgObj : 0.0;
         avgDurationLabel.setText(String.format("%.0f menit", avg));
 
+        // Set Streak
         streakLabel.setText(streak + " hari");
 
-        int completed = (Integer) stats.getOrDefault("completedDays", 0);
-        int total = (Integer) stats.getOrDefault("totalDays", 1);
-        double percentage = (completed * 100.0) / total;
+        // ✅ PERBAIKAN UTAMA: Hitung Persentase Aman
+        Integer completedObj = (Integer) stats.getOrDefault("completedDays", 0);
+        Integer totalObj = (Integer) stats.getOrDefault("totalDays", 0);
+
+        int completed = (completedObj != null) ? completedObj : 0;
+        int total = (totalObj != null) ? totalObj : 0;
+
+        // Cek jika total > 0 sebelum membagi, agar tidak NaN
+        double percentage = (total > 0) ? (completed * 100.0) / total : 0;
 
         achievementLabel.setText(String.format("%.0f%%", percentage));
         progressBar.setProgress(percentage / 100.0);

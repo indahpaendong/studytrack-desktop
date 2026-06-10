@@ -1,53 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.studytrack.controller.LoginController">
-    <padding>
-        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
-    </padding>
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.studytrack.controller.LoginController"
+            stylesheets="@../css/login.css"
+            styleClass="root">
 
-    <Label text="StudyTrack" textAlignment="CENTER">
-        <font>
-            <Font name="System Bold" size="32.0" />
-        </font>
-    </Label>
+    <!-- Split Layout -->
+    <HBox AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
 
-    <Label text="Login untuk melanjutkan" style="-fx-text-fill: gray;" />
+        <!-- BAGIAN KIRI (Panel Biru) -->
+        <VBox styleClass="left-panel" prefWidth="500" alignment="CENTER" spacing="30">
+            <padding>
+                <Insets top="50" right="50" bottom="50" left="50"/>
+            </padding>
 
-    <GridPane hgap="10.0" vgap="15.0" maxWidth="300.0">
-        <columnConstraints>
-            <ColumnConstraints minWidth="100.0" />
-            <ColumnConstraints minWidth="200.0" />
-        </columnConstraints>
+            <!-- Logo & Title -->
+            <VBox alignment="CENTER" spacing="10">
+                <Label text=" StudyTrack" styleClass="brand-title"/>
+                <Label text="Sistem Monitoring Target &amp; Progress" styleClass="brand-subtitle" wrapText="true"/>
+            </VBox>
 
-        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="nama@email.com" />
+            <!-- Placeholder Ilustrasi (Ganti dengan ImageView jika punya gambar .png) -->
+            <VBox alignment="CENTER" styleClass="illustration-container">
+                <Label text=" 📚 🌱 " styleClass="illustration-emoji"/>
+            </VBox>
 
-        <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="••••••••" />
+            <!-- Quote -->
+            <Label text='"Tetap fokus, tetap konsisten, dan raih tujuan terbaikmu setiap hari."'
+                   styleClass="quote-text" wrapText="true" alignment="CENTER"/>
+        </VBox>
 
-        <rowConstraints>
-            <RowConstraints />
-            <RowConstraints />
-        </rowConstraints>
-    </GridPane>
+        <!-- BAGIAN KANAN (Form Login) -->
+        <VBox styleClass="right-panel" alignment="CENTER" spacing="25" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="50" right="80" bottom="50" left="80"/>
+            </padding>
 
-    <Label fx:id="errorLabel" style="-fx-text-fill: red; -fx-font-size: 12px;" text="" visible="false" />
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="5">
+                <Label text="Selamat Datang Kembali!" styleClass="form-header-title"/>
+                <Label text="Login untuk melanjutkan ke akun StudyTrack Anda" styleClass="form-header-subtitle" wrapText="true"/>
+            </VBox>
 
-    <VBox alignment="CENTER" spacing="10.0">
-        <Button fx:id="loginButton" onAction="#handleLogin" prefWidth="200.0" text="Login" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px;" />
-        <Button fx:id="registerButton" onAction="#goToRegister" prefWidth="200.0" text="Registrasi Akun Baru" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
-    </VBox>
+            <!-- Form -->
+            <VBox spacing="20" maxWidth="400">
 
-</VBox>
+                <!-- Email Field -->
+                <VBox spacing="5">
+                    <Label text="Email" styleClass="label-input"/>
+                    <HBox styleClass="input-container">
+                        <Label text="️" styleClass="input-icon"/>
+                        <TextField fx:id="emailField" promptText="Masukkan email Anda" styleClass="text-field"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Password Field -->
+                <VBox spacing="5">
+                    <Label text="Password" styleClass="label-input"/>
+                    <HBox styleClass="input-container">
+                        <Label text="" styleClass="input-icon"/>
+                        <PasswordField fx:id="passwordField" promptText="Masukkan password Anda" styleClass="text-field" HBox.hgrow="ALWAYS"/>
+                        <Label text="️" styleClass="toggle-password" onMouseClicked="#togglePassword"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Forgot Password -->
+                <HBox alignment="CENTER_RIGHT">
+                    <Hyperlink text="Lupa password?" onAction="#forgotPassword"/>
+                </HBox>
+
+                <!-- Login Button -->
+                <Button text="🔓 Login" styleClass="button-login" onAction="#handleLogin" maxWidth="Infinity" prefHeight="45"/>
+
+                <!-- Separator "atau" -->
+                <HBox alignment="CENTER" spacing="10">
+                    <Separator HBox.hgrow="ALWAYS"/>
+                    <Label text="atau" styleClass="separator-label"/>
+                    <Separator HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- Register Button -->
+                <Button text="👤 Registrasi Akun Baru" styleClass="button-register" onAction="#handleRegister" maxWidth="Infinity" prefHeight="45"/>
+
+                <!-- Security Note -->
+                <VBox spacing="5" styleClass="security-box">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <HBox spacing="10">
+                        <Label text="🛡️" styleClass="security-icon"/>
+                        <VBox>
+                            <Label text="Akun Anda aman bersama kami." styleClass="security-title"/>
+                            <Label text="Kami tidak akan membagikan data pribadi Anda kepada pihak lain." styleClass="security-desc"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </VBox>
+
+    </HBox>
+</AnchorPane>

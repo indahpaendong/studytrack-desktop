@@ -3,130 +3,205 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.studytrack.controller.DashboardController"
-            style="-fx-background-color: #f5f5f5;">
+            stylesheets="@../css/dashboard.css">
 
-    <!-- Sidebar -->
+    <!-- ========== SIDEBAR ========== -->
     <left>
-        <VBox style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-width: 0 1 0 0;" prefWidth="200">
-            <padding>
-                <Insets top="20" right="10" bottom="20" left="10"/>
-            </padding>
+        <VBox styleClass="sidebar" prefWidth="240" minWidth="240">
+            <!-- Logo / Brand -->
+            <VBox styleClass="sidebar-header" alignment="CENTER">
+                <Label text="STUDYTRACK" styleClass="logo-text"/>
+                <Label text="Sistem Monitoring Target &amp; Progress"
+                       styleClass="logo-subtitle" wrapText="true"
+                       maxWidth="200" alignment="CENTER"/>
+            </VBox>
 
-            <Label text="STUDYTRACK" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
-            <Label text="Sistem Monitoring Target &amp; Progress Belajar"
-                   style="-fx-font-size: 10px; -fx-text-fill: gray;"/>
+            <!-- Nav Items -->
+            <VBox styleClass="menu-container" spacing="6" VBox.vgrow="ALWAYS">
+                <padding><Insets top="16" right="15" bottom="16" left="15"/></padding>
 
-            <Separator VBox.vgrow="NEVER"/>
+                <Button text="🏠  Dashboard"
+                        styleClass="menu-button, active"
+                        maxWidth="Infinity"/>
+                <Button text="👤  Profil Saya"
+                        styleClass="menu-button"
+                        maxWidth="Infinity"
+                        onAction="#showProfile"/>
 
-            <Button text="Dashboard" prefWidth="180" style="-fx-background-color: #2c3e50; -fx-text-fill: white;"
-                    onAction="#showDashboard"/>
-            <Button text="Profil Saya" prefWidth="180" style="-fx-background-color: transparent;"
-                    onAction="#showProfile"/>
+                <Pane VBox.vgrow="ALWAYS"/>
 
-            <VBox VBox.vgrow="ALWAYS"/>
-
-            <Button text="Keluar" prefWidth="180" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
-                    onAction="#logout"/>
+                <Button text="⏻  Keluar"
+                        styleClass="logout-button"
+                        maxWidth="Infinity"
+                        onAction="#logout"/>
+            </VBox>
         </VBox>
     </left>
 
-    <!-- Main Content -->
+    <!-- ========== MAIN CONTENT ========== -->
     <center>
-        <VBox spacing="20">
-            <padding>
-                <Insets top="20" right="20" bottom="20" left="20"/>
-            </padding>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox styleClass="main-content" spacing="24">
+                <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
 
-            <!-- Header -->
-            <HBox alignment="CENTER_LEFT" spacing="10">
-                <Label text="Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-                <Label fx:id="welcomeLabel" style="-fx-font-size: 16px; -fx-text-fill: #3498db;"/>
-            </HBox>
-
-            <!-- 3 Panel Utama -->
-            <HBox spacing="20">
-
-                <!-- Panel Kiri: Manajemen Target -->
-                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20;"
-                      HBox.hgrow="ALWAYS">
-                    <Label text="Manajemen Target" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-
-                    <TextField fx:id="subjectField" promptText="Mata Pelajaran"/>
-                    <HBox spacing="10">
-                        <TextField fx:id="durationField" promptText="Durasi (mnt)" prefWidth="100"/>
-                        <DatePicker fx:id="deadlinePicker" promptText="dd/mm/yyyy" prefWidth="150"/>
-                    </HBox>
-                    <Button fx:id="addTargetButton" text="+ Tambah Target" prefWidth="200"
-                            style="-fx-background-color: #2c3e50; -fx-text-fill: white;"
-                            onAction="#addTarget"/>
-
-                    <Separator/>
-
-                    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true">
-                        <VBox fx:id="targetList" spacing="10"/>
-                    </ScrollPane>
+                <!-- Page Header -->
+                <VBox spacing="4">
+                    <Label text="Dashboard" styleClass="header-title"/>
+                    <Label fx:id="welcomeLabel"
+                           text="Selamat datang!"
+                           styleClass="welcome-text"/>
                 </VBox>
 
-                <!-- Panel Tengah: Aktivitas & Progress -->
-                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20;"
-                      HBox.hgrow="ALWAYS">
-                    <Label text="Aktivitas &amp; Progress Harian" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <!-- ===== STAT CARDS - 4 kolom ===== -->
+                <HBox spacing="16">
+                    <!-- Total Hari Belajar -->
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                        <Label text="TOTAL HARI BELAJAR" styleClass="stat-label"/>
+                        <Label fx:id="totalDaysLabel" text="0" styleClass="stat-value"/>
+                        <Label text="Ayo mulai belajar!" styleClass="stat-sublabel"/>
+                    </VBox>
 
-                    <TextArea fx:id="notesArea" promptText="Catatan sesi hari ini..." prefHeight="60"/>
+                    <!-- Rata-rata / Hari -->
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                        <Label text="RATA-RATA / HARI" styleClass="stat-label"/>
+                        <Label fx:id="avgDurationLabel" text="0 menit" styleClass="stat-value"/>
+                        <Label text="Tingkatkan konsistensi!" styleClass="stat-sublabel"/>
+                    </VBox>
 
-                    <HBox spacing="10">
-                        <TextField fx:id="actualDurationField" promptText="Durasi Aktual" prefWidth="120"/>
-                        <Button text="Catat" prefWidth="150"
-                                style="-fx-background-color: #2c3e50; -fx-text-fill: white;"
-                                onAction="#logActivity"/>
-                    </HBox>
+                    <!-- Streak Tertinggi -->
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                        <Label text="STREAK TERTINGGI" styleClass="stat-label"/>
+                        <Label fx:id="streakLabel" text="0 hari" styleClass="stat-value"/>
+                        <Label text="Jangan berhenti!" styleClass="stat-sublabel"/>
+                    </VBox>
 
-                    <Label text="Checklist" style="-fx-font-weight: bold;"/>
-                    <VBox fx:id="checklistContainer" spacing="8"/>
+                    <!-- Pencapaian -->
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                        <Label text="PENCAPAIAN" styleClass="stat-label"/>
+                        <Label fx:id="achievementLabel" text="0%" styleClass="stat-value"/>
+                        <Label text="Perjalanan baru dimulai!" styleClass="stat-sublabel"/>
+                    </VBox>
+                </HBox>
 
-                    <Separator/>
+                <!-- ===== CONTENT GRID - 3 kolom ===== -->
+                <HBox spacing="16" VBox.vgrow="ALWAYS">
 
-                    <Label text="Progress Target" style="-fx-font-weight: bold;"/>
-                    <ProgressBar fx:id="progressBar" progress="0.0" prefWidth="300"/>
-                    <Label fx:id="progressLabel" text="0%"/>
-                </VBox>
+                    <!-- LEFT: Manajemen Target + Target Aktif -->
+                    <VBox spacing="16" HBox.hgrow="ALWAYS">
 
-                <!-- Panel Kanan: Statistik -->
-                <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20;"
-                      HBox.hgrow="ALWAYS">
-                    <Label text="Statistik &amp; Kalender" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <!-- Manajemen Target -->
+                        <VBox styleClass="card" spacing="12">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <Label text="📝  Manajemen Target" styleClass="card-title"/>
+                            <TextField fx:id="subjectField"
+                                       promptText="Mata Pelajaran"
+                                       maxWidth="Infinity"/>
+                            <HBox spacing="10">
+                                <TextField fx:id="durationField"
+                                           promptText="Durasi (menit)"
+                                           HBox.hgrow="ALWAYS"/>
+                                <DatePicker fx:id="deadlinePicker"
+                                            promptText="dd/mm/yyyy"
+                                            HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <Button fx:id="addTargetButton"
+                                    text="+ Tambah Target"
+                                    styleClass="button-primary"
+                                    maxWidth="Infinity"
+                                    onAction="#addTarget"/>
+                        </VBox>
 
-                    <GridPane hgap="10" vgap="10">
-                        <Label text="Total Hari Belajar:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                        <Label fx:id="totalDaysLabel" text="0" GridPane.rowIndex="0" GridPane.columnIndex="1"
-                               style="-fx-font-weight: bold;"/>
+                        <!-- Target Aktif -->
+                        <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <Label text="📚  Target Aktif" styleClass="card-title"/>
+                            <ScrollPane fitToWidth="true"
+                                        VBox.vgrow="ALWAYS"
+                                        prefHeight="220"
+                                        styleClass="scroll-pane">
+                                <VBox fx:id="targetList" spacing="10"/>
+                            </ScrollPane>
+                        </VBox>
 
-                        <Label text="Rata-rata/Hari:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                        <Label fx:id="avgDurationLabel" text="0 menit" GridPane.rowIndex="1" GridPane.columnIndex="1"
-                               style="-fx-font-weight: bold;"/>
+                    </VBox>
 
-                        <Label text="Streak Tertinggi:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                        <Label fx:id="streakLabel" text="0 hari" GridPane.rowIndex="2" GridPane.columnIndex="1"
-                               style="-fx-font-weight: bold;"/>
+                    <!-- MIDDLE: Aktivitas, Checklist, Progress -->
+                    <VBox spacing="16" HBox.hgrow="ALWAYS">
+                        <VBox styleClass="card" spacing="14" VBox.vgrow="ALWAYS">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
-                        <Label text="Pencapaian:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                        <Label fx:id="achievementLabel" text="0%" GridPane.rowIndex="3" GridPane.columnIndex="1"
-                               style="-fx-font-weight: bold;"/>
-                    </GridPane>
+                            <!-- Aktivitas Harian -->
+                            <Label text="📊  Aktivitas &amp; Progress Harian"
+                                   styleClass="card-title"/>
+                            <TextArea fx:id="notesArea"
+                                      promptText="Catatan sesi hari ini..."
+                                      prefHeight="80" maxHeight="100"
+                                      wrapText="true"/>
+                            <HBox spacing="10">
+                                <TextField fx:id="actualDurationField"
+                                           promptText="Durasi aktual (menit)"
+                                           HBox.hgrow="ALWAYS"/>
+                                <Button text="Catat"
+                                        styleClass="button-success"
+                                        onAction="#logActivity"/>
+                            </HBox>
 
-                    <Separator/>
+                            <Separator/>
 
-                    <Label text="Kalender Aktivitas" style="-fx-font-weight: bold;"/>
-                    <GridPane fx:id="calendarGrid" hgap="5" vgap="5" alignment="CENTER"/>
-                </VBox>
+                            <!-- Checklist -->
+                            <Label text="✓  Checklist" styleClass="card-title"/>
+                            <VBox fx:id="checklistContainer" spacing="8"/>
 
-            </HBox>
+                            <Separator/>
 
-        </VBox>
+                            <!-- Progress Bar -->
+                            <Label text="📈  Progress Target" styleClass="card-title"/>
+                            <ProgressBar fx:id="progressBar"
+                                         progress="0.0"
+                                         maxWidth="Infinity"
+                                         prefHeight="8"/>
+                            <Label fx:id="progressLabel"
+                                   text="0%"
+                                   styleClass="stat-sublabel"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- RIGHT: Kalender + Aktivitas Terdekat -->
+                    <VBox spacing="16" HBox.hgrow="ALWAYS">
+
+                        <!-- Kalender -->
+                        <VBox styleClass="card" spacing="12">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <Label text="📅  Kalender Aktivitas" styleClass="card-title"/>
+                            <Label fx:id="calMonthLabel"
+                                   text="Juni 2026"
+                                   styleClass="calendar-header"/>
+                            <GridPane fx:id="calendarGrid"
+                                      hgap="4" vgap="4"
+                                      alignment="CENTER"/>
+                        </VBox>
+
+                        <!-- Aktivitas Terdekat -->
+                        <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <Label text="⏰  Aktivitas Terdekat" styleClass="card-title"/>
+                            <VBox fx:id="upcomingActivities" spacing="6"/>
+                        </VBox>
+
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
     </center>
 
 </BorderPane>

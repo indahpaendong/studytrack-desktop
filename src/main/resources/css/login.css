@@ -1,0 +1,163 @@
+/* ===== GLOBAL ===== */
+.root {
+    -fx-background-color: #f4f7f6;
+    -fx-font-family: "Segoe UI", "Tahoma", sans-serif;
+}
+
+/* ===== LEFT PANEL (BIRU) ===== */
+.left-panel {
+    -fx-background-color: linear-gradient(to bottom right, #1e3c72, #2a5298);
+    -fx-background-radius: 0 25 25 0; /* Sudut melengkung di kanan */
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #a8d0ff;
+    -fx-font-size: 16px;
+    -fx-text-alignment: center;
+}
+
+.illustration-container {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-background-radius: 20;
+    -fx-padding: 40;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 20, 0, 0, 5);
+}
+
+.illustration-emoji {
+    -fx-font-size: 80px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 2);
+}
+
+.quote-text {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-text-alignment: center;
+    -fx-line-spacing: 5;
+}
+
+/* ===== RIGHT PANEL (PUTIH) ===== */
+.right-panel {
+    -fx-background-color: white;
+}
+
+.form-header-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3c72;
+}
+
+.form-header-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+    -fx-text-alignment: center;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.label-input {
+    -fx-font-size: 14px;
+    -fx-text-fill: #5a6b7c;
+}
+
+.input-container {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e1e8ed;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 2;
+}
+
+.input-icon {
+    -fx-padding: 0 10;
+    -fx-font-size: 18px;
+}
+
+.text-field {
+    -fx-background-color: transparent;
+    -fx-border: none;
+    -fx-font-size: 14px;
+    -fx-pref-height: 40;
+}
+
+.text-field:focused {
+    -fx-background-color: transparent;
+}
+
+.toggle-password {
+    -fx-cursor: hand;
+    -fx-padding: 0 10;
+    -fx-font-size: 16px;
+}
+
+/* ===== BUTTONS ===== */
+.button-login {
+    -fx-background-color: linear-gradient(to right, #27ae60, #2ecc71);
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(39,174,96,0.4), 5, 0, 0, 2);
+}
+
+.button-login:hover {
+    -fx-background-color: linear-gradient(to right, #2ecc71, #27ae60);
+}
+
+.separator-label {
+    -fx-text-fill: #bdc3c7;
+    -fx-font-size: 12px;
+}
+
+.button-register {
+    -fx-background-color: linear-gradient(to right, #3498db, #2980b9);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.3), 5, 0, 0, 2);
+}
+
+.button-register:hover {
+    -fx-background-color: linear-gradient(to right, #2980b9, #3498db);
+}
+
+/* ===== SECURITY BOX ===== */
+.security-box {
+    -fx-background-color: #f0f8ff;
+    -fx-border-color: #b3d9ff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.security-icon {
+    -fx-font-size: 20px;
+}
+
+.security-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3c72;
+}
+
+.security-desc {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* Link Lupa Password */
+.hyperlink {
+    -fx-text-fill: #3498db;
+    -fx-font-size: 12px;
+}
+.hyperlink:hover {
+    -fx-text-fill: #2980b9;
+    -fx-underline: true;
+}
